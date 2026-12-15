@@ -1,0 +1,35 @@
+{
+  "schema": "asset-registry.v1",
+  "updated_at": "2026-12-09",
+  "说明": "本 Skill 的契约资产登记表。assets/ 下的契约必须在此在册，否则视为未登记。",
+  "items": [
+    {
+      "id": "thresholds",
+      "kind": "thresholds",
+      "名称": "阈值真源",
+      "path": "assets/thresholds.json",
+      "版本": "1",
+      "状态": "启用",
+      "consumers": [
+        "scripts/detect-ramp.py",
+        "scripts/detect-breakthrough.py",
+        "scripts/check-account.py",
+        "assets/sampling-rules.md"
+      ]
+    },
+    {
+      "id": "sampling-rules",
+      "kind": "contract",
+      "名称": "准入/池位/毕业规则",
+      "path": "assets/sampling-rules.md",
+      "版本": "1",
+      "状态": "启用",
+      "consumers": [
+        "references/gate-entry.md",
+        "references/gate-followup.md",
+        "references/mode-track.md",
+        "references/mode-retro.md"
+      ]
+    }
+  ]
+}

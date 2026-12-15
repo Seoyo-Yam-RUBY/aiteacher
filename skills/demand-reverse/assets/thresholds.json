@@ -1,0 +1,54 @@
+{
+  "schema": "demand-reverse/thresholds@1",
+  "updated_at": "2026-12-09",
+  "note": "唯一真源。改阈值只改这里，不改代码；脚本启动时读取本文件。",
+  "target": {
+    "super_individual_followers": 10000,
+    "graduation_hits": 10
+  },
+  "snapshot": {
+    "follow_interval_days": 3,
+    "observe_interval_days": 14,
+    "week_basis_days": 7,
+    "max_windows_for_median": 4
+  },
+  "ramp": {
+    "observe_min_weekly_rate": 0.02,
+    "ramp_min_weekly_rate": 0.05,
+    "accelerate_min_weekly_rate": 0.10,
+    "absolute_min_weekly_gain": 100,
+    "absolute_min_weekly_gain_small": 50,
+    "absolute_gain_min_followers": 5000,
+    "relative_gain_floor": 0.02,
+    "anomaly_single_window_rate": 0.20,
+    "anomaly_lookback_windows": 3,
+    "signal_windows": 3,
+    "stagnant_windows": 4,
+    "observe_promote_windows": 1
+  },
+  "breakthrough": {
+    "min_notes_total": 20,
+    "baseline_notes": 10,
+    "trigger_consecutive": 3,
+    "trigger_ratio": 5.0,
+    "high_ratio": 10.0,
+    "high_ratio_count": 2,
+    "sustain_days": 30,
+    "sustain_min_notes": 3,
+    "sustain_ratio": 3.0,
+    "fallback_ratio": 1.5,
+    "pre_buffer_days": 7,
+    "post_buffer_days": 30,
+    "hit_ratio": 5.0
+  },
+  "admission": {
+    "min_public_notes": 1,
+    "min_comments_one_note": 10,
+    "min_notes_for_baseline": 20,
+    "min_recent_90d_notes": 8,
+    "min_original_ratio": 0.80,
+    "max_matrix_overlap": 0.30,
+    "follow_min_followers": 1000,
+    "follow_max_followers": 100000
+  }
+}
