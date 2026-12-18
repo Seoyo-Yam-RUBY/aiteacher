@@ -13,183 +13,106 @@
         overflow: hidden;
         background: var(--paper);
       }
-      .content { top: 180px; }
-      .hook { font-size: 76px; }
-
-      .p03-halo {
+      .content { top: 196px; }
+      .hook { font-size: 84px; }
+      .halo {
         position: absolute;
-        width: 600px;
-        height: 600px;
-        right: 6px;
-        top: 90px;
+        width: 620px;
+        height: 620px;
+        right: 20px;
+        top: 100px;
         border-radius: 50%;
-        background: radial-gradient(circle at 42% 38%, rgba(255, 253, 247, 0.9), rgba(47, 125, 104, 0.12) 50%, rgba(47, 125, 104, 0) 72%);
+        background: radial-gradient(circle at 45% 40%, rgba(255, 253, 247, 0.9), rgba(227, 162, 26, 0.14) 50%, rgba(227, 162, 26, 0) 72%);
       }
-      .p03-inputs {
+      .course-doc {
         position: absolute;
         left: 0;
-        top: 86px;
-        width: 300px;
-        z-index: 6;
-      }
-      .in-chip {
-        display: flex;
-        align-items: center;
-        gap: 18px;
-        height: 124px;
-        padding: 0 22px;
-        margin-bottom: 26px;
-        border-radius: 16px;
+        top: 146px;
+        width: 264px;
+        height: 360px;
+        padding: 28px 24px;
+        border-radius: 14px;
+        background: #f0f4ee;
         border: 1px solid rgba(31, 42, 55, 0.1);
-        background: rgba(255, 253, 247, 0.92);
-        box-shadow: 0 14px 34px rgba(31, 42, 55, 0.09);
+        box-shadow: 0 16px 38px rgba(31, 42, 55, 0.11);
+        transform: rotate(-4deg);
+        z-index: 5;
       }
-      .in-chip .ico {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 66px;
-        height: 66px;
-        border-radius: 18px;
+      .course-doc .doc-head {
         font-family: "LessonSerif", serif;
-        font-size: 30px;
-        font-weight: 700;
-        color: var(--ink);
-        flex: none;
-      }
-      .in-chip .txt .name {
-        font-family: "LessonSerif", serif;
-        font-size: 38px;
+        font-size: 31px;
         font-weight: 700;
         letter-spacing: 0.08em;
-        line-height: 1;
+        padding-bottom: 14px;
+        border-bottom: 1px solid rgba(31, 42, 55, 0.12);
       }
-      .in-chip .txt .desc {
+      .course-doc .doc-sub {
         margin-top: 12px;
         font-size: 18px;
-        letter-spacing: 0.03em;
+        letter-spacing: 0.08em;
         color: var(--ink-soft);
       }
-      .in-1 .ico { background: #f2d77e; }
-      .in-2 .ico { background: #cfe6d8; }
-      .in-3 .ico { background: #d6dff2; }
-
-      .p03-arrows {
-        position: absolute;
-        inset: 0;
-        width: 840px;
-        height: 820px;
-        z-index: 3;
-        pointer-events: none;
-        overflow: visible;
+      .course-doc .doc-row {
+        height: 9px;
+        border-radius: 7px;
+        background: rgba(31, 42, 55, 0.11);
+        margin-top: 18px;
       }
-      .p03-arrows path {
-        fill: none;
-        stroke: rgba(47, 125, 104, 0.55);
-        stroke-width: 5;
-        stroke-linecap: round;
-        stroke-dasharray: 1;
-        stroke-dashoffset: 1;
-      }
-
-      .p03-sheet {
+      .course-doc .doc-row.short { width: 66%; }
+      .frame {
         position: absolute;
-        top: 58px;
+        top: 88px;
         right: 0;
-        width: 470px;
+        width: 510px;
         height: 690px;
         padding: 42px 44px;
-        border-radius: 16px;
+        border-radius: 18px;
         background: var(--white);
-        box-shadow: 0 28px 70px rgba(31, 42, 55, 0.16);
+        box-shadow: 0 26px 64px rgba(31, 42, 55, 0.14);
         transform: rotate(2deg);
         z-index: 4;
       }
-      .p03-sheet .sheet-head {
+      .frame .frame-head {
         display: flex;
         justify-content: space-between;
         align-items: baseline;
         padding-bottom: 18px;
         margin-bottom: 26px;
-        border-bottom: 2px solid rgba(31, 42, 55, 0.16);
+        border-bottom: 2px solid rgba(31, 42, 55, 0.14);
         font-family: "LessonSerif", serif;
         font-size: 42px;
         font-weight: 700;
-        letter-spacing: 0.16em;
+        letter-spacing: 0.1em;
       }
-      .p03-sheet .sheet-head small {
+      .frame .frame-head small {
         font-family: "LessonSans", sans-serif;
         font-size: 18px;
         font-weight: 400;
-        letter-spacing: 0.08em;
         color: var(--ink-soft);
       }
-      .your-class {
-        position: absolute;
-        right: 28px;
-        top: -20px;
-        padding: 12px 24px;
-        border-radius: 999px;
-        background: var(--green);
-        color: #fffdf7;
-        font-size: 25px;
-        letter-spacing: 0.1em;
-        box-shadow: 0 10px 22px rgba(47, 125, 104, 0.25);
-        transform: rotate(5deg);
-        z-index: 9;
+      .frow {
+        margin-bottom: 30px;
       }
-      .p03-row {
-        position: relative;
-        display: flex;
-        align-items: center;
-        height: 118px;
-        margin-bottom: 20px;
-        padding: 0 18px;
-        border-radius: 12px;
-        border: 1px solid rgba(31, 42, 55, 0.08);
+      .frow .flabel {
+        font-size: 21px;
+        color: var(--ink-soft);
+        margin-bottom: 12px;
+      }
+      .frow .track {
+        height: 14px;
+        border-radius: 10px;
+        background: rgba(31, 42, 55, 0.08);
         overflow: hidden;
       }
-      .p03-row .row-hl {
-        position: absolute;
-        inset: 0;
-        background: rgba(47, 125, 104, 0.1);
-        opacity: 0;
-        z-index: 0;
-      }
-      .p03-row .row-label {
-        position: relative;
-        z-index: 1;
-        width: 150px;
-        font-family: "LessonSerif", serif;
-        font-size: 30px;
-        font-weight: 700;
-        letter-spacing: 0.06em;
-        white-space: nowrap;
-      }
-      .p03-row .row-bar {
-        position: relative;
-        z-index: 1;
-        height: 11px;
-        border-radius: 8px;
-        background: rgba(31, 42, 55, 0.11);
-        flex: 1;
-      }
-      .p03-row .row-bar.short { flex: 0.55; }
-      .p03-row .row-tick {
-        position: relative;
-        z-index: 1;
-        width: 40px;
-        height: 40px;
-        margin-left: 18px;
-        border-radius: 50%;
+      .frow .fill {
+        height: 100%;
+        width: 100%;
+        border-radius: 10px;
         background: var(--green);
-        color: #fffdf7;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 23px;
-        opacity: 0;
+        transform-origin: left center;
       }
+      .frow .fill.short { width: 64%; }
+      .frow .fill.medium { width: 82%; }
     </style>
   </head>
   <body>
@@ -197,62 +120,47 @@
       <div class="stage"></div>
       <div class="topbar">
         <div class="kicker"><span class="dot"></span>AI 教案 · 教师提效</div>
-        <div class="pager">03 / 04</div>
+        <div class="pager">03 / 06</div>
       </div>
 
       <div class="content">
-        <div class="chapter">三样一起给</div>
-        <h1 class="hook"><span>把</span><span class="mark">课标、教材、学情</span><br /><span>一起给它，</span><br /><span>教案才对得上</span><span class="mark-yellow">你的班</span><span>。</span></h1>
+        <div class="chapter">装进新课程</div>
+        <h1 class="hook"><span>再给它</span><span class="mark-yellow">新课程设计</span><span>。</span></h1>
         <div class="rule"></div>
+        <div class="exp">它就在你的框架里，生成新课程设计下的内容。</div>
       </div>
 
-      <div class="visual p03-visual">
-        <div class="p03-halo"></div>
-        <div class="p03-inputs">
-          <div class="in-chip in-1"><span class="ico">标</span><div class="txt"><div class="name">课标</div><div class="desc">要教到什么程度</div></div></div>
-          <div class="in-chip in-2"><span class="ico">材</span><div class="txt"><div class="name">教材</div><div class="desc">这一课有什么</div></div></div>
-          <div class="in-chip in-3"><span class="ico">情</span><div class="txt"><div class="name">学情</div><div class="desc">学生已经会什么</div></div></div>
+      <div class="visual">
+        <div class="halo"></div>
+        <div class="course-doc">
+          <div class="doc-head">新课程设计</div>
+          <div class="doc-sub">新内容 · 新目标</div>
+          <div class="doc-row"></div>
+          <div class="doc-row short"></div>
+          <div class="doc-row"></div>
+          <div class="doc-row short"></div>
         </div>
-
-        <svg class="p03-arrows" viewBox="0 0 840 820" fill="none" aria-hidden="true">
-          <path d="M 300 148 C 340 148, 340 250, 376 266" pathLength="1" />
-          <path d="M 300 300 C 340 300, 344 390, 376 396" pathLength="1" />
-          <path d="M 300 452 C 340 452, 344 520, 376 528" pathLength="1" />
-        </svg>
-
-        <div class="p03-sheet">
-          <div class="your-class">你的班</div>
-          <div class="sheet-head"><span>教案</span><small>按班级生成</small></div>
-          <div class="p03-row row-1">
-            <div class="row-hl"></div><span class="row-label">教学目标</span><span class="row-bar"></span><span class="row-tick">✓</span>
-          </div>
-          <div class="p03-row row-2">
-            <div class="row-hl"></div><span class="row-label">重难点</span><span class="row-bar short"></span><span class="row-tick">✓</span>
-          </div>
-          <div class="p03-row row-3">
-            <div class="row-hl"></div><span class="row-label">活动设计</span><span class="row-bar"></span><span class="row-tick">✓</span>
-          </div>
+        <div class="frame">
+          <div class="frame-head"><span>你的框架</span><small>结构不变</small></div>
+          <div class="frow"><div class="flabel">教学目标</div><div class="track"><div class="fill"></div></div></div>
+          <div class="frow"><div class="flabel">重难点</div><div class="track"><div class="fill medium"></div></div></div>
+          <div class="frow"><div class="flabel">活动设计</div><div class="track"><div class="fill short"></div></div></div>
+          <div class="frow"><div class="flabel">作业</div><div class="track"><div class="fill medium"></div></div></div>
         </div>
       </div>
 
-      <div class="foot">AI 教案 · 先搭骨架，老师定重点</div>
+      <div class="foot">AI 教案 · 学你的风格，写你的教案</div>
 
       <script>
         const tl = gsap.timeline({ paused: true });
         tl.fromTo(".chapter", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, ease: "power2.out" }, 0);
         tl.fromTo(".hook", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.06);
         tl.fromTo(".rule", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power2.out", transformOrigin: "left center" }, 0.22);
-        tl.fromTo(".p03-halo", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.7, ease: "power2.out" }, 0.15);
-        tl.fromTo(".p03-sheet", { opacity: 0, y: 34, rotate: 0 }, { opacity: 1, y: 0, rotate: 2, duration: 0.6, ease: "power3.out" }, 0.3);
-        tl.fromTo(".in-1", { opacity: 0, x: -28 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(1.3)" }, 0.55);
-        tl.fromTo(".in-2", { opacity: 0, x: -28 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(1.3)" }, 0.82);
-        tl.fromTo(".in-3", { opacity: 0, x: -28 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(1.3)" }, 1.09);
-        tl.to(".p03-arrows path", { strokeDashoffset: 0, duration: 0.55, stagger: 0.18, ease: "power2.out" }, 1.12);
-        tl.to(".row-1 .row-hl", { opacity: 1, duration: 0.3 }, 1.5);
-        tl.to(".row-2 .row-hl", { opacity: 1, duration: 0.3 }, 1.75);
-        tl.to(".row-3 .row-hl", { opacity: 1, duration: 0.3 }, 2.0);
-        tl.to(".row-tick", { opacity: 1, scale: 1, duration: 0.28, stagger: 0.18, ease: "back.out(1.6)" }, 1.62);
-        tl.fromTo(".your-class", { opacity: 0, scale: 1.2, rotate: 0 }, { opacity: 1, scale: 1, rotate: 5, duration: 0.35, ease: "back.out(1.4)" }, 2.25);
+        tl.fromTo(".halo", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.7, ease: "power2.out" }, 0.2);
+        tl.fromTo(".frame", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.3);
+        tl.fromTo(".course-doc", { opacity: 0, x: -34 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 0.58);
+        tl.fromTo(".exp", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 2.724);
+        tl.fromTo(".fill", { scaleX: 0 }, { scaleX: 1, duration: 0.55, stagger: 0.23, ease: "power2.out" }, 2.95);
         window.__timelines = window.__timelines || {};
         window.__timelines["p03"] = tl;
         tl.seek(0);

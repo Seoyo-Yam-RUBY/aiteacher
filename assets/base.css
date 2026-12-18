@@ -170,6 +170,17 @@ body {
   background: var(--accent);
   margin: 34px 0 26px;
 }
+.exp {
+  max-width: 860px;
+  margin-top: 6px;
+  font-family: "LessonSans", sans-serif;
+  font-size: 37px;
+  line-height: 1.55;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+  opacity: 0;
+}
+.exp strong { color: var(--accent); font-weight: 700; }
 .foot {
   position: absolute;
   left: 96px;

@@ -13,88 +13,28 @@
         overflow: hidden;
         background: var(--paper);
       }
-      .content { top: 214px; }
-      .hook { font-size: 90px; }
-
-      .p01-visual .halo {
+      .content { top: 200px; }
+      .hook { font-size: 88px; }
+      .halo {
         position: absolute;
-        width: 660px;
-        height: 660px;
-        right: 18px;
-        top: 96px;
+        width: 640px;
+        height: 640px;
+        right: 40px;
+        top: 90px;
         border-radius: 50%;
-        background: radial-gradient(circle at 38% 34%, rgba(255, 253, 247, 0.9), rgba(227, 162, 26, 0.16) 45%, rgba(227, 162, 26, 0) 70%);
-      }
-      .clock {
-        position: absolute;
-        top: 26px;
-        left: 34px;
-        width: 214px;
-        height: 214px;
-        border-radius: 50%;
-        background: #fffaf0;
-        border: 2px solid rgba(31, 42, 55, 0.13);
-        box-shadow: 0 18px 46px rgba(31, 42, 55, 0.13);
-        z-index: 8;
-      }
-      .clock-face {
-        position: absolute;
-        inset: 16px;
-        border-radius: 50%;
-        background: repeating-conic-gradient(from 0deg, rgba(31, 42, 55, 0.34) 0deg 1.5deg, transparent 1.5deg 30deg);
-        -webkit-mask: radial-gradient(circle, transparent 0 63%, #000 64%);
-        mask: radial-gradient(circle, transparent 0 63%, #000 64%);
-      }
-      .clock-inner {
-        position: absolute;
-        inset: 30px;
-        border-radius: 50%;
-        border: 1px solid rgba(31, 42, 55, 0.08);
-      }
-      .hand {
-        position: absolute;
-        left: 50%;
-        bottom: 50%;
-        transform-origin: 50% 100%;
-        border-radius: 99px;
-        background: var(--ink);
-      }
-      .hand.hour { width: 8px; height: 56px; margin-left: -4px; }
-      .hand.minute { width: 5px; height: 82px; margin-left: -2.5px; background: var(--accent); }
-      .clock-dot {
-        position: absolute;
-        left: 50%;
-        top: 50%;
-        width: 14px;
-        height: 14px;
-        margin: -7px 0 0 -7px;
-        border-radius: 50%;
-        background: var(--ink);
-        z-index: 2;
-      }
-
-      .sheet-back {
-        position: absolute;
-        top: 188px;
-        right: 78px;
-        width: 548px;
-        height: 610px;
-        border-radius: 16px;
-        background: rgba(255, 253, 247, 0.55);
-        border: 1px solid rgba(31, 42, 55, 0.08);
-        transform: rotate(3deg);
+        background: radial-gradient(circle at 40% 35%, rgba(255, 253, 247, 0.9), rgba(227, 162, 26, 0.14) 48%, rgba(227, 162, 26, 0) 72%);
       }
       .sheet {
         position: absolute;
-        top: 168px;
-        right: 38px;
-        width: 560px;
-        height: 620px;
+        top: 110px;
+        right: 28px;
+        width: 530px;
+        height: 640px;
+        padding: 44px 46px;
         border-radius: 16px;
         background: var(--white);
         box-shadow: 0 28px 70px rgba(31, 42, 55, 0.16);
-        padding: 46px 48px;
-        transform: rotate(-4deg);
+        transform: rotate(2deg);
         z-index: 4;
       }
       .sheet-head {
@@ -102,76 +42,74 @@
         justify-content: space-between;
         align-items: baseline;
         padding-bottom: 20px;
-        margin-bottom: 26px;
+        margin-bottom: 28px;
         border-bottom: 2px solid rgba(31, 42, 55, 0.16);
         font-family: "LessonSerif", serif;
+        font-size: 44px;
         font-weight: 700;
-        font-size: 42px;
         letter-spacing: 0.16em;
       }
       .sheet-head small {
         font-family: "LessonSans", sans-serif;
-        font-size: 18px;
+        font-size: 19px;
         font-weight: 400;
         letter-spacing: 0.08em;
         color: var(--ink-soft);
       }
-      .line { display: flex; align-items: center; gap: 18px; margin-bottom: 28px; }
-      .line .label { width: 112px; font-size: 22px; color: var(--ink-soft); letter-spacing: 0.04em; }
-      .line .bar { height: 10px; border-radius: 8px; background: rgba(31, 42, 55, 0.1); flex: 1; }
+      .line { display: flex; align-items: center; gap: 18px; margin-bottom: 30px; }
+      .line .label { width: 112px; font-size: 22px; color: var(--ink-soft); }
+      .line .bar { height: 11px; border-radius: 8px; background: rgba(31, 42, 55, 0.1); flex: 1; }
       .line .bar.short { flex: 0.62; }
-      .line .bar.long { flex: 0.85; }
+      .line .bar.long { flex: 0.86; }
       .stamp {
         position: absolute;
-        right: 48px;
+        right: 42px;
         bottom: 36px;
-        width: 132px;
-        height: 132px;
-        border: 4px solid rgba(217, 108, 63, 0.55);
+        width: 146px;
+        height: 146px;
+        border: 4px solid rgba(217, 108, 63, 0.6);
         border-radius: 50%;
         display: flex;
         align-items: center;
         justify-content: center;
-        color: rgba(217, 108, 63, 0.82);
         font-family: "LessonSerif", serif;
-        font-weight: 700;
         font-size: 34px;
+        font-weight: 700;
         letter-spacing: 0.12em;
-        transform: rotate(-12deg);
-        z-index: 9;
+        color: var(--accent);
+        transform: rotate(-13deg);
+        z-index: 8;
       }
-      .note {
+      .missing {
         position: absolute;
-        width: 194px;
-        height: 148px;
-        padding: 18px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
+        left: 12px;
+        top: 560px;
+        width: 250px;
+        height: 196px;
+        padding: 26px 22px;
+        border: 2px dashed rgba(31, 42, 55, 0.25);
+        border-radius: 14px;
+        background: rgba(247, 241, 227, 0.6);
+        z-index: 6;
+      }
+      .missing .m-label {
+        font-size: 22px;
+        letter-spacing: 0.12em;
+        color: var(--ink-soft);
+      }
+      .missing .m-name {
+        margin-top: 16px;
+        font-family: "LessonSerif", serif;
         font-size: 31px;
         font-weight: 700;
-        line-height: 1.25;
-        letter-spacing: 0.04em;
-        border-radius: 3px;
-        box-shadow: 0 12px 26px rgba(31, 42, 55, 0.13);
-        z-index: 10;
+        line-height: 1.35;
       }
-      .note::before {
-        content: "";
-        position: absolute;
-        top: -10px;
-        left: 50%;
-        width: 64px;
-        height: 20px;
-        margin-left: -32px;
-        background: rgba(255, 255, 255, 0.55);
-        transform: rotate(-2deg);
+      .missing .m-note {
+        margin-top: 16px;
+        font-size: 19px;
+        color: var(--accent);
+        letter-spacing: 0.08em;
       }
-      .n1 { top: 156px; left: 450px; background: #f2d77e; transform: rotate(-10deg); }
-      .n2 { top: 334px; left: 500px; background: #cfe6d8; transform: rotate(7deg); }
-      .n3 { top: 500px; left: 450px; background: #f4c7b8; transform: rotate(-5deg); }
-      .n4 { top: 636px; left: 420px; background: #d6dff2; transform: rotate(9deg); }
     </style>
   </head>
   <body>
@@ -182,57 +120,46 @@
           <div class="kicker"><span class="dot"></span>AI 教案 · 教师提效</div>
           <div class="audience">中小学一线教师 · 班主任优先</div>
         </div>
-        <div class="pager">01 / 04</div>
+        <div class="pager">01 / 06</div>
       </div>
 
       <div class="content">
-        <div class="chapter">备课时间被切碎</div>
-        <h1 class="hook"><span>班主任的备课时间，</span><br /><span>常被</span><span class="mark">班级事务</span><span>切碎。</span></h1>
+        <div class="chapter">模板从哪来</div>
+        <h1 class="hook"><span>AI 写的教案，</span><br /><span>为什么总像</span><span class="mark">模板</span><span>？</span></h1>
         <div class="rule"></div>
+        <div class="exp">因为你没给它看过你写的教案。</div>
       </div>
 
-      <div class="visual p01-visual">
+      <div class="visual">
         <div class="halo"></div>
-        <div class="clock">
-          <div class="clock-face"></div>
-          <div class="clock-inner"></div>
-          <div class="hand hour"></div>
-          <div class="hand minute"></div>
-          <div class="clock-dot"></div>
-        </div>
-        <div class="sheet-back"></div>
         <div class="sheet">
-          <div class="sheet-head"><span>教案</span><small>备课中</small></div>
+          <div class="sheet-head"><span>教案</span><small>通用模板</small></div>
           <div class="line"><span class="label">教学目标</span><span class="bar long"></span></div>
           <div class="line"><span class="label">重难点</span><span class="bar"></span></div>
           <div class="line"><span class="label">活动设计</span><span class="bar short"></span></div>
           <div class="line"><span class="label">作业</span><span class="bar long"></span></div>
-          <div class="stamp">切碎</div>
+          <div class="stamp">模板</div>
         </div>
-        <div class="note n1">班会</div>
-        <div class="note n2">家长消息</div>
-        <div class="note n3">迎检</div>
-        <div class="note n4">临时通知</div>
+        <div class="missing">
+          <div class="m-label">它没看过</div>
+          <div class="m-name">你的旧教案</div>
+          <div class="m-note">缺了你的风格</div>
+        </div>
       </div>
 
-      <div class="foot">AI 教案 · 先搭骨架，老师定重点</div>
+      <div class="foot">AI 教案 · 学你的风格，写你的教案</div>
 
       <script>
         const tl = gsap.timeline({ paused: true });
         tl.fromTo(".chapter", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, ease: "power2.out" }, 0);
         tl.fromTo(".hook", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.06);
         tl.fromTo(".rule", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power2.out", transformOrigin: "left center" }, 0.22);
-        tl.fromTo(".audience", { opacity: 0, y: -8 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 0.08);
-        tl.fromTo(".clock", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power2.out" }, 0.28);
-        tl.fromTo(".sheet-back", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 0.34);
-        tl.fromTo(".sheet", { opacity: 0, y: 36, rotate: -1 }, { opacity: 1, y: 0, rotate: -4, duration: 0.65, ease: "power3.out" }, 0.38);
-        tl.fromTo(".stamp", { opacity: 0, scale: 1.35, rotate: 4 }, { opacity: 1, scale: 1, rotate: -12, duration: 0.38, ease: "back.out(1.4)" }, 1.05);
-        tl.to(".hand.minute", { rotation: 118, duration: 0.9, ease: "power2.inOut" }, 0.7);
-        tl.to(".hand.hour", { rotation: 42, duration: 0.9, ease: "power2.inOut" }, 0.7);
-        tl.fromTo(".n1", { opacity: 0, y: -24, rotate: 4 }, { opacity: 1, y: 0, rotate: -10, duration: 0.36, ease: "back.out(1.3)" }, 1.22);
-        tl.fromTo(".n2", { opacity: 0, x: 34, rotate: -3 }, { opacity: 1, x: 0, rotate: 7, duration: 0.36, ease: "back.out(1.3)" }, 1.48);
-        tl.fromTo(".n3", { opacity: 0, y: 30, rotate: 3 }, { opacity: 1, y: 0, rotate: -5, duration: 0.36, ease: "back.out(1.3)" }, 1.74);
-        tl.fromTo(".n4", { opacity: 0, x: -30, rotate: -4 }, { opacity: 1, x: 0, rotate: 9, duration: 0.36, ease: "back.out(1.3)" }, 2.0);
+        tl.fromTo(".halo", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.7, ease: "power2.out" }, 0.2);
+        tl.fromTo(".sheet", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.3);
+        tl.fromTo(".stamp", { opacity: 0, scale: 1.3, rotate: 0 }, { opacity: 1, scale: 1, rotate: -13, duration: 0.35, ease: "back.out(1.4)" }, 0.9);
+        tl.fromTo(".exp", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 3.732);
+        tl.fromTo(".missing", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 3.95);
+        tl.fromTo(".m-note", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 4.8);
         window.__timelines = window.__timelines || {};
         window.__timelines["p01"] = tl;
         tl.seek(0);

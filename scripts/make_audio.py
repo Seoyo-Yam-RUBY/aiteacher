@@ -4,17 +4,25 @@ import shutil
 import subprocess
 import sys
 
-PROJECT = "/home/seoyo/deepseek-harness/default-workspace/teacher-ai-lesson-plan-v1"
+PROJECT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AUDIO = os.path.join(PROJECT, "assets", "audio")
 os.makedirs(AUDIO, exist_ok=True)
 EDGE_TTS = shutil.which("edge-tts") or "/home/seoyo/.local/bin/edge-tts"
 VOICE = "zh-CN-YunxiNeural"
 
 LINES = [
-    ("L001", "P01", "班主任的备课时间，常被班级事务切碎。"),
-    ("L002", "P02", "AI 写的教案，为什么总像模板？"),
-    ("L003", "P03", "把课标、教材、学情一起给它，教案才对得上你的班。"),
-    ("L004", "P04", "AI 搭骨架，老师定重点，教案才真正省时间。"),
+    ("L001", "P01", "AI 写的教案，为什么总像模板？"),
+    ("L002", "P01", "因为你没给它看过你写的教案。"),
+    ("L003", "P02", "把你写过的教案喂给它。"),
+    ("L004", "P02", "它会沉淀出你的写作风格、模板和结构框架。"),
+    ("L005", "P03", "再给它新课程设计。"),
+    ("L006", "P03", "它就在你的框架里，生成新课程设计下的内容。"),
+    ("L007", "P04", "这样写出来，还是你的教案吗？"),
+    ("L008", "P04", "是。框架是你的，内容是新课程设计的。"),
+    ("L009", "P05", "那你还需要自己写吗？"),
+    ("L010", "P05", "不用自己写。AI 学你的风格，用你的框架，写新课程的教案。"),
+    ("L011", "P06", "想要这个工具？"),
+    ("L012", "P06", "关注我，发给你这个工具。立刻生成一份属于自己的教案模板和结构框架。"),
 ]
 
 

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <link rel="stylesheet" href="assets/base.css" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--paper);
+      }
+      .content { top: 192px; }
+      .hook { font-size: 83px; }
+      .halo {
+        position: absolute;
+        width: 640px;
+        height: 640px;
+        right: 40px;
+        top: 74px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 45% 40%, rgba(255, 253, 247, 0.9), rgba(47, 125, 104, 0.1) 50%, rgba(47, 125, 104, 0) 72%);
+      }
+      .blank {
+        position: absolute;
+        left: 0;
+        top: 108px;
+        width: 360px;
+        height: 590px;
+        padding: 38px 34px;
+        border: 2px dashed rgba(31, 42, 55, 0.2);
+        border-radius: 16px;
+        background: rgba(255, 253, 247, 0.72);
+        transform: rotate(-2deg);
+        z-index: 4;
+      }
+      .blank .b-head {
+        font-family: "LessonSerif", serif;
+        font-size: 36px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        padding-bottom: 18px;
+        margin-bottom: 30px;
+        border-bottom: 1px dashed rgba(31, 42, 55, 0.18);
+        color: var(--ink-soft);
+      }
+      .blank .b-row {
+        height: 12px;
+        border-radius: 8px;
+        border: 1px dashed rgba(31, 42, 55, 0.18);
+        margin-bottom: 30px;
+      }
+      .blank .b-row.short { width: 64%; }
+      .pen {
+        position: absolute;
+        left: 318px;
+        top: 250px;
+        width: 18px;
+        height: 236px;
+        border-radius: 9px;
+        background: var(--ink);
+        transform: rotate(28deg);
+        z-index: 7;
+      }
+      .pen::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: -34px;
+        width: 18px;
+        height: 44px;
+        background: var(--accent);
+        clip-path: polygon(50% 0, 100% 100%, 0 100%);
+      }
+      .ai-sheet {
+        position: absolute;
+        right: 0;
+        top: 80px;
+        width: 440px;
+        height: 620px;
+        padding: 40px 38px;
+        border-radius: 16px;
+        background: var(--white);
+        box-shadow: 0 26px 64px rgba(31, 42, 55, 0.15);
+        transform: rotate(2deg);
+        z-index: 6;
+      }
+      .ai-sheet .a-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        padding-bottom: 18px;
+        margin-bottom: 26px;
+        border-bottom: 2px solid rgba(31, 42, 55, 0.14);
+        font-family: "LessonSerif", serif;
+        font-size: 40px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+      }
+      .ai-sheet .a-head small {
+        font-family: "LessonSans", sans-serif;
+        font-size: 17px;
+        font-weight: 400;
+        color: var(--ink-soft);
+      }
+      .ai-sheet .a-row {
+        height: 12px;
+        border-radius: 8px;
+        background: rgba(31, 42, 55, 0.11);
+        margin-bottom: 26px;
+      }
+      .ai-sheet .a-row.short { width: 64%; }
+      .ai-sheet .a-row.medium { width: 82%; }
+      .ai-tags {
+        position: absolute;
+        left: 0;
+        top: 0;
+        display: flex;
+        gap: 12px;
+        z-index: 9;
+      }
+      .ai-tag {
+        padding: 10px 20px;
+        border-radius: 999px;
+        background: rgba(47, 125, 104, 0.12);
+        color: var(--green);
+        font-size: 19px;
+        letter-spacing: 0.06em;
+        white-space: nowrap;
+      }
+      .no-write {
+        position: absolute;
+        left: 238px;
+        top: 744px;
+        padding: 18px 34px;
+        border-radius: 12px;
+        background: var(--green);
+        color: var(--white);
+        font-size: 34px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        box-shadow: 0 14px 30px rgba(47, 125, 104, 0.25);
+        transform: rotate(-3deg);
+        z-index: 10;
+      }
+      .ai-tags {
+        left: 428px;
+        top: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="p05" data-width="1920" data-height="1080">
+      <div class="stage"></div>
+      <div class="topbar">
+        <div class="kicker"><span class="dot"></span>AI 教案 · 教师提效</div>
+        <div class="pager">05 / 06</div>
+      </div>
+
+      <div class="content">
+        <div class="chapter">不用自己写</div>
+        <h1 class="hook"><span>那你还需要</span><br /><span>自己写吗？</span></h1>
+        <div class="rule"></div>
+        <div class="exp">不用自己写。AI 学你的风格，用你的框架，写新课程的教案。</div>
+      </div>
+
+      <div class="visual">
+        <div class="halo"></div>
+        <div class="blank">
+          <div class="b-head">空白教案</div>
+          <div class="b-row"></div>
+          <div class="b-row short"></div>
+          <div class="b-row"></div>
+          <div class="b-row short"></div>
+        </div>
+        <div class="pen"></div>
+        <div class="ai-sheet">
+          <div class="a-head"><span>AI 生成</span><small>写你的教案</small></div>
+          <div class="a-row"></div>
+          <div class="a-row short"></div>
+          <div class="a-row medium"></div>
+          <div class="a-row short"></div>
+        </div>
+        <div class="ai-tags">
+          <div class="ai-tag">你的风格</div>
+          <div class="ai-tag">你的框架</div>
+        </div>
+        <div class="no-write">不用自己写</div>
+      </div>
+
+      <div class="foot">AI 教案 · 学你的风格，写你的教案</div>
+
+      <script>
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo(".chapter", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, ease: "power2.out" }, 0);
+        tl.fromTo(".hook", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.06);
+        tl.fromTo(".rule", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power2.out", transformOrigin: "left center" }, 0.22);
+        tl.fromTo(".halo", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.7, ease: "power2.out" }, 0.2);
+        tl.fromTo(".blank", { opacity: 0, x: -26 }, { opacity: 1, x: 0, duration: 0.5, ease: "power2.out" }, 0.3);
+        tl.fromTo(".pen", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0.5);
+        tl.fromTo(".exp", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 2.772);
+        tl.fromTo(".ai-sheet", { opacity: 0, x: 44 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 2.95);
+        tl.to(".pen", { rotate: 74, y: 80, duration: 0.5, ease: "power2.in" }, 3.1);
+        tl.fromTo(".ai-tags", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 3.35);
+        tl.fromTo(".no-write", { opacity: 0, scale: 1.15, rotate: 0 }, { opacity: 1, scale: 1, rotate: -3, duration: 0.4, ease: "back.out(1.4)" }, 3.65);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["p05"] = tl;
+        tl.seek(0);
+      </script>
+    </div>
+  </body>
+</html>

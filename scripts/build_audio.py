@@ -5,16 +5,25 @@ import subprocess
 import numpy as np
 import soundfile as sf
 
-PROJECT = "/home/seoyo/deepseek-harness/default-workspace/teacher-ai-lesson-plan-v1"
+PROJECT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AUDIO = os.path.join(PROJECT, "assets", "audio")
 HEAD = 0.30
+INTRA = 0.30
 GAP = 0.55
 TAIL = 1.20
 LINES = [
-    ("L001", "P01", "班主任的备课时间，常被班级事务切碎。"),
-    ("L002", "P02", "AI 写的教案，为什么总像模板？"),
-    ("L003", "P03", "把课标、教材、学情一起给它，教案才对得上你的班。"),
-    ("L004", "P04", "AI 搭骨架，老师定重点，教案才真正省时间。"),
+    ("L001", "P01", "AI 写的教案，为什么总像模板？"),
+    ("L002", "P01", "因为你没给它看过你写的教案。"),
+    ("L003", "P02", "把你写过的教案喂给它。"),
+    ("L004", "P02", "它会沉淀出你的写作风格、模板和结构框架。"),
+    ("L005", "P03", "再给它新课程设计。"),
+    ("L006", "P03", "它就在你的框架里，生成新课程设计下的内容。"),
+    ("L007", "P04", "这样写出来，还是你的教案吗？"),
+    ("L008", "P04", "是。框架是你的，内容是新课程设计的。"),
+    ("L009", "P05", "那你还需要自己写吗？"),
+    ("L010", "P05", "不用自己写。AI 学你的风格，用你的框架，写新课程的教案。"),
+    ("L011", "P06", "想要这个工具？"),
+    ("L012", "P06", "关注我，发给你这个工具。立刻生成一份属于自己的教案模板和结构框架。"),
 ]
 
 samples = {}
@@ -29,15 +38,17 @@ for lid, page, text in LINES:
         raise SystemExit(f"sample rate mismatch: {lid} {sr_i} != {sr}")
     samples[lid] = data.astype(np.float32)
 
+
 def silence(seconds):
     return np.zeros(int(round(seconds * sr)), dtype=np.float32)
+
 
 out = [silence(HEAD)]
 lines_out = []
 sentences_out = []
-pages_out = []
 cursor = HEAD
 speech_spans = []
+
 for idx, (lid, page, text) in enumerate(LINES):
     start = cursor
     audio = samples[lid]
@@ -45,16 +56,27 @@ for idx, (lid, page, text) in enumerate(LINES):
     out.append(audio)
     cursor += len(audio) / sr
     if idx < len(LINES) - 1:
-        out.append(silence(GAP))
-        cursor += GAP
+        if LINES[idx + 1][1] == page:
+            gap = INTRA
+        else:
+            gap = GAP
+        out.append(silence(gap))
+        cursor += gap
     else:
         out.append(silence(TAIL))
         cursor += TAIL
     end = cursor
     lines_out.append({"id": lid, "start": round(start, 3), "end": round(end, 3), "page": page, "text": text})
     sentences_out.append({"id": f"S{idx+1:02d}", "start": round(start, 3), "end": round(end, 3), "page": page, "text": text})
-    pages_out.append({"id": page, "start": round(start, 3), "end": round(end, 3)})
     speech_spans.append((start, speech_end, text))
+
+by_page = {}
+for line in lines_out:
+    by_page.setdefault(line["page"], []).append(line)
+pages_out = [
+    {"id": page, "start": min(x["start"] for x in lines), "end": max(x["end"] for x in lines)}
+    for page, lines in by_page.items()
+]
 
 voice = np.concatenate(out).astype(np.float32)
 sf.write(os.path.join(AUDIO, "voice.wav"), voice, sr)
@@ -81,12 +103,14 @@ manifest = {
 with open(os.path.join(PROJECT, "audio-manifest.json"), "w", encoding="utf-8") as f:
     json.dump(manifest, f, ensure_ascii=False, indent=2)
 
+
 def srt_time(t):
     ms = int(round(t * 1000))
     h, ms = divmod(ms, 3600000)
     m, ms = divmod(ms, 60000)
     s, ms = divmod(ms, 1000)
     return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
+
 
 with open(os.path.join(PROJECT, "captions.srt"), "w", encoding="utf-8") as f:
     for idx, (start, end, text) in enumerate(speech_spans, 1):

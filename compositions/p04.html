@@ -13,151 +13,102 @@
         overflow: hidden;
         background: var(--paper);
       }
-      .content { top: 180px; }
+      .content { top: 190px; }
       .hook { font-size: 82px; }
-
-      .p04-pair {
+      .halo {
         position: absolute;
-        inset: 0;
+        width: 650px;
+        height: 650px;
+        right: 20px;
+        top: 80px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 45% 40%, rgba(255, 253, 247, 0.9), rgba(47, 125, 104, 0.1) 50%, rgba(47, 125, 104, 0) 72%);
       }
-      .p04-card {
+      .sheet {
         position: absolute;
-        top: 82px;
-        width: 390px;
-        height: 690px;
-        padding: 38px 34px;
+        top: 104px;
+        right: 18px;
+        width: 620px;
+        height: 650px;
         border-radius: 18px;
-        border: 1px solid rgba(31, 42, 55, 0.1);
-        box-shadow: 0 24px 62px rgba(31, 42, 55, 0.13);
-      }
-      .p04-ai {
-        left: 0;
-        background: #f0f4ee;
-        transform: rotate(-2deg);
-      }
-      .p04-teacher {
-        right: 0;
         background: var(--white);
-        transform: rotate(2deg);
+        box-shadow: 0 28px 70px rgba(31, 42, 55, 0.16);
+        transform: rotate(1.5deg);
+        overflow: hidden;
+        z-index: 4;
       }
-      .role-pill {
-        display: inline-flex;
+      .sheet-top {
+        height: 96px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 40px;
+        border-bottom: 2px solid rgba(31, 42, 55, 0.12);
+      }
+      .sheet-top .title {
+        font-family: "LessonSerif", serif;
+        font-size: 42px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+      }
+      .sheet-top .sub {
+        font-size: 19px;
+        letter-spacing: 0.08em;
+        color: var(--ink-soft);
+      }
+      .split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        height: 554px;
+      }
+      .half {
+        padding: 34px 30px;
+      }
+      .half.left { background: #fffaf0; }
+      .half.right { background: #f0f4ee; border-left: 2px dashed rgba(31, 42, 55, 0.16); }
+      .half .h-title {
+        font-family: "LessonSerif", serif;
+        font-size: 25px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        margin-bottom: 26px;
+      }
+      .half .h-row {
+        height: 12px;
+        border-radius: 8px;
+        background: rgba(31, 42, 55, 0.12);
+        margin-bottom: 25px;
+      }
+      .half .h-row.short { width: 68%; }
+      .check-wrap {
+        position: absolute;
+        right: 38px;
+        bottom: 30px;
+        display: flex;
+        flex-direction: column;
         align-items: center;
         gap: 10px;
-        padding: 9px 20px;
-        border-radius: 999px;
-        font-size: 22px;
-        letter-spacing: 0.08em;
-        line-height: 1;
+        z-index: 8;
       }
-      .p04-ai .role-pill { background: #cfe6d8; color: #245c4d; }
-      .p04-teacher .role-pill { background: #f4c7b8; color: #8f3424; }
-      .card-title {
-        margin: 30px 0 26px;
-        font-family: "LessonSerif", serif;
-        font-weight: 700;
-        font-size: 56px;
-        letter-spacing: 0.08em;
-        line-height: 1.1;
-      }
-      .skeleton {
-        position: relative;
-        height: 420px;
-        border-radius: 12px;
-        background-image: linear-gradient(rgba(31, 42, 55, 0.06) 1px, transparent 1px);
-        background-size: 100% 54px;
-        border: 1px dashed rgba(31, 42, 55, 0.16);
-        padding: 30px 24px;
-      }
-      .skeleton-row {
-        display: flex;
-        align-items: center;
-        gap: 16px;
-        margin-bottom: 30px;
-      }
-      .skeleton-row .dot {
-        width: 16px;
-        height: 16px;
+      .check {
+        width: 132px;
+        height: 132px;
         border-radius: 50%;
         background: var(--green);
-        flex: none;
-      }
-      .skeleton-row .dash {
-        height: 10px;
-        border-radius: 8px;
-        background: rgba(47, 125, 104, 0.2);
-        flex: 1;
-      }
-      .skeleton-row .dash.short { flex: 0.58; }
-      .teacher-sheet {
-        position: relative;
-        height: 420px;
-        border-radius: 12px;
-        background: #fffaf0;
-        border: 1px solid rgba(31, 42, 55, 0.1);
-        padding: 32px 26px;
-        overflow: hidden;
-      }
-      .teacher-row {
+        color: var(--white);
         display: flex;
         align-items: center;
-        height: 92px;
-        margin-bottom: 18px;
-        border-bottom: 1px solid rgba(31, 42, 55, 0.08);
-        font-family: "LessonSerif", serif;
-        font-size: 30px;
-        font-weight: 700;
-        letter-spacing: 0.06em;
-      }
-      .teacher-row .row-mark {
-        display: inline-flex;
-        align-items: center;
         justify-content: center;
-        min-width: 68px;
-        height: 44px;
-        padding: 0 14px;
-        margin-left: auto;
-        border-radius: 999px;
-        background: rgba(47, 125, 104, 0.12);
-        color: var(--green);
-        font-family: "LessonSans", sans-serif;
+        font-family: "LessonSerif", serif;
+        font-size: 74px;
+        font-weight: 700;
+        box-shadow: 0 16px 34px rgba(47, 125, 104, 0.25);
+        transform: rotate(4deg);
+      }
+      .check-label {
         font-size: 20px;
-        white-space: nowrap;
-      }
-      .red-pen {
-        position: absolute;
-        right: 10px;
-        top: 160px;
-        width: 300px;
-        height: 150px;
-        z-index: 5;
-        pointer-events: none;
-        overflow: visible;
-      }
-      .red-pen ellipse,
-      .red-pen path {
-        fill: none;
-        stroke: var(--accent);
-        stroke-linecap: round;
-        stroke-linejoin: round;
-      }
-      .red-pen ellipse {
-        stroke-width: 6;
-        stroke-dasharray: 1;
-        stroke-dashoffset: 1;
-      }
-      .red-pen .check {
-        stroke-width: 8;
-        stroke-dasharray: 1;
-        stroke-dashoffset: 1;
-      }
-      .p04-quote {
-        position: absolute;
-        left: 4px;
-        bottom: -4px;
-        font-size: 22px;
-        letter-spacing: 0.06em;
-        color: var(--ink-soft);
+        letter-spacing: 0.1em;
+        color: var(--green);
       }
     </style>
   </head>
@@ -166,56 +117,45 @@
       <div class="stage"></div>
       <div class="topbar">
         <div class="kicker"><span class="dot"></span>AI 教案 · 教师提效</div>
-        <div class="pager">04 / 04</div>
+        <div class="pager">04 / 06</div>
       </div>
 
       <div class="content">
-        <div class="chapter">AI 搭骨架，老师定重点</div>
-        <h1 class="hook"><span class="mark">AI 搭骨架</span><span>，</span><br /><span class="mark-yellow">老师定重点</span><span>，</span><br /><span>教案才真正省时间。</span></h1>
+        <div class="chapter">还是你的教案吗</div>
+        <h1 class="hook"><span>这样写出来，</span><br /><span>还是你的</span><span class="mark">教案吗</span><span>？</span></h1>
         <div class="rule"></div>
+        <div class="exp">是。框架是你的，内容是新课程设计的。</div>
       </div>
 
-      <div class="visual p04-visual">
-        <div class="p04-pair">
-          <div class="p04-card p04-ai">
-            <div class="role-pill">AI</div>
-            <div class="card-title">搭骨架</div>
-            <div class="skeleton">
-              <div class="skeleton-row"><span class="dot"></span><span class="dash"></span></div>
-              <div class="skeleton-row"><span class="dot"></span><span class="dash short"></span></div>
-              <div class="skeleton-row"><span class="dot"></span><span class="dash"></span></div>
-              <div class="skeleton-row"><span class="dot"></span><span class="dash short"></span></div>
-            </div>
-          </div>
-          <div class="p04-card p04-teacher">
-            <div class="role-pill">老师</div>
-            <div class="card-title">定重点</div>
-            <div class="teacher-sheet">
-              <div class="teacher-row">教学目标</div>
-              <div class="teacher-row">重难点<span class="row-mark">重点</span></div>
-              <div class="teacher-row">活动设计</div>
-              <svg class="red-pen" viewBox="0 0 300 150" fill="none" aria-hidden="true" data-layout-allow-occlusion>
-                <ellipse cx="170" cy="66" rx="120" ry="48" pathLength="1" />
-              </svg>
-            </div>
+      <div class="visual">
+        <div class="halo"></div>
+        <div class="sheet">
+          <div class="sheet-top"><span class="title">教案</span><span class="sub">你的框架 + 新内容</span></div>
+          <div class="split">
+            <div class="half left"><div class="h-title">你的框架</div><div class="h-row"></div><div class="h-row short"></div><div class="h-row"></div><div class="h-row short"></div></div>
+            <div class="half right"><div class="h-title">新课程设计</div><div class="h-row short"></div><div class="h-row"></div><div class="h-row short"></div><div class="h-row"></div></div>
           </div>
         </div>
-        <div class="p04-quote">不是让 AI 替你写，是给你一版能改的。</div>
+        <div class="check-wrap">
+          <div class="check">✓</div>
+          <div class="check-label">这还是你的教案</div>
+        </div>
       </div>
 
-      <div class="foot">AI 教案 · 先搭骨架，老师定重点</div>
+      <div class="foot">AI 教案 · 学你的风格，写你的教案</div>
 
       <script>
         const tl = gsap.timeline({ paused: true });
         tl.fromTo(".chapter", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, ease: "power2.out" }, 0);
         tl.fromTo(".hook", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.06);
         tl.fromTo(".rule", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power2.out", transformOrigin: "left center" }, 0.22);
-        tl.fromTo(".p04-ai", { opacity: 0, y: 32, rotate: 0 }, { opacity: 1, y: 0, rotate: -2, duration: 0.55, ease: "power3.out" }, 0.38);
-        tl.fromTo(".p04-teacher", { opacity: 0, y: 40, rotate: 0 }, { opacity: 1, y: 0, rotate: 2, duration: 0.55, ease: "power3.out" }, 0.6);
-        tl.fromTo(".skeleton-row", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.13, ease: "power2.out" }, 0.9);
-        tl.to(".red-pen ellipse", { strokeDashoffset: 0, duration: 0.6, ease: "power2.inOut" }, 1.55);
-        tl.fromTo(".row-mark", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.6)" }, 1.8);
-        tl.fromTo(".p04-quote", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 2.2);
+        tl.fromTo(".halo", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.7, ease: "power2.out" }, 0.2);
+        tl.fromTo(".sheet", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.3);
+        tl.fromTo(".half.left", { opacity: 0, x: -22 }, { opacity: 1, x: 0, duration: 0.45, ease: "power2.out" }, 0.55);
+        tl.fromTo(".half.right", { opacity: 0, x: 22 }, { opacity: 1, x: 0, duration: 0.45, ease: "power2.out" }, 0.75);
+        tl.fromTo(".exp", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 3.492);
+        tl.fromTo(".check", { opacity: 0, scale: 0.7, rotate: 0 }, { opacity: 1, scale: 1, rotate: 4, duration: 0.45, ease: "back.out(1.5)" }, 3.85);
+        tl.fromTo(".check-label", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 4.35);
         window.__timelines = window.__timelines || {};
         window.__timelines["p04"] = tl;
         tl.seek(0);

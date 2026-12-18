@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <link rel="stylesheet" href="assets/base.css" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--paper);
+      }
+      .content { top: 190px; }
+      .hook { font-size: 92px; }
+      .halo {
+        position: absolute;
+        width: 680px;
+        height: 680px;
+        right: 30px;
+        top: 80px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 45% 40%, rgba(255, 253, 247, 0.9), rgba(217, 108, 63, 0.11) 50%, rgba(217, 108, 63, 0) 72%);
+      }
+      .cta-card {
+        position: absolute;
+        top: 92px;
+        right: 12px;
+        width: 660px;
+        height: 720px;
+        border-radius: 22px;
+        background: var(--white);
+        box-shadow: 0 28px 70px rgba(31, 42, 55, 0.16);
+        transform: rotate(1deg);
+        z-index: 4;
+      }
+      .follow {
+        position: absolute;
+        top: 42px;
+        left: 110px;
+        width: 440px;
+        height: 132px;
+        border-radius: 999px;
+        background: var(--accent);
+        color: var(--white);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        font-size: 46px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        box-shadow: 0 18px 38px rgba(217, 108, 63, 0.28);
+      }
+      .follow .plus {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: rgba(31, 42, 55, 0.35);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 36px;
+        line-height: 1;
+      }
+      .follow-note {
+        position: absolute;
+        top: 192px;
+        left: 0;
+        width: 660px;
+        text-align: center;
+        font-size: 28px;
+        letter-spacing: 0.1em;
+        color: var(--ink-soft);
+      }
+      .tool-box {
+        position: absolute;
+        top: 276px;
+        left: 82px;
+        width: 496px;
+        height: 142px;
+        border-radius: 18px;
+        background: var(--ink);
+        color: var(--white);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 36px;
+      }
+      .tool-box .t-title {
+        font-family: "LessonSerif", serif;
+        font-size: 39px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+      }
+      .tool-box .t-sub {
+        font-size: 20px;
+        letter-spacing: 0.08em;
+        color: rgba(255, 253, 247, 0.7);
+      }
+      .tool-arrow {
+        position: absolute;
+        top: 424px;
+        left: 306px;
+        width: 48px;
+        height: 54px;
+        z-index: 5;
+      }
+      .tool-arrow path {
+        fill: none;
+        stroke: rgba(47, 125, 104, 0.7);
+        stroke-width: 5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .output {
+        position: absolute;
+        top: 484px;
+        left: 82px;
+        width: 496px;
+        height: 188px;
+        padding: 26px 30px;
+        border-radius: 16px;
+        background: #f0f4ee;
+        border: 1px solid rgba(47, 125, 104, 0.2);
+      }
+      .output .o-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-family: "LessonSerif", serif;
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        color: var(--green);
+        margin-bottom: 16px;
+      }
+      .output .o-row {
+        height: 10px;
+        border-radius: 8px;
+        background: rgba(31, 42, 55, 0.12);
+        margin-bottom: 14px;
+      }
+      .output .o-row.short { width: 66%; }
+      .instant {
+        position: absolute;
+        right: 74px;
+        top: 28px;
+        padding: 12px 24px;
+        border-radius: 999px;
+        background: var(--green);
+        color: var(--white);
+        font-size: 22px;
+        letter-spacing: 0.1em;
+        transform: rotate(3deg);
+        z-index: 8;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="p06" data-width="1920" data-height="1080">
+      <div class="stage"></div>
+      <div class="topbar">
+        <div class="kicker"><span class="dot"></span>AI 教案 · 教师提效</div>
+        <div class="pager">06 / 06</div>
+      </div>
+
+      <div class="content">
+        <div class="chapter">关注领取工具</div>
+        <h1 class="hook"><span>想要这个</span><span class="mark">工具</span><span>？</span></h1>
+        <div class="rule"></div>
+        <div class="exp"><strong>关注我，发给你这个工具。</strong><br />立刻生成一份属于自己的教案模板和结构框架。</div>
+      </div>
+
+      <div class="visual">
+        <div class="halo"></div>
+        <div class="cta-card">
+          <div class="instant">立刻生成</div>
+          <div class="follow"><span class="plus">＋</span><span>关注</span></div>
+          <div class="follow-note">发给你这个工具</div>
+          <div class="tool-box">
+            <div><div class="t-title">AI 教案工具</div><div class="t-sub">学你的风格</div></div>
+            <div class="t-sub">→</div>
+          </div>
+          <svg class="tool-arrow" viewBox="0 0 48 54" aria-hidden="true"><path d="M 24 2 L 24 40 M 10 28 L 24 46 L 38 28" /></svg>
+          <div class="output">
+            <div class="o-title"><span>✓</span><span>你的模板和结构框架</span></div>
+            <div class="o-row"></div>
+            <div class="o-row short"></div>
+            <div class="o-row"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="foot">AI 教案 · 关注领取工具</div>
+
+      <script>
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo(".chapter", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, ease: "power2.out" }, 0);
+        tl.fromTo(".hook", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.06);
+        tl.fromTo(".rule", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power2.out", transformOrigin: "left center" }, 0.22);
+        tl.fromTo(".halo", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.7, ease: "power2.out" }, 0.2);
+        tl.fromTo(".cta-card", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.3);
+        tl.fromTo(".exp", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 2.412);
+        tl.fromTo(".follow", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.4)" }, 0.75);
+        tl.fromTo(".follow-note", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 3.2);
+        tl.fromTo(".tool-box", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 3.6);
+        tl.fromTo(".tool-arrow", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 4.1);
+        tl.fromTo(".output", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 5.0);
+        tl.fromTo(".instant", { opacity: 0, scale: 1.2, rotate: 0 }, { opacity: 1, scale: 1, rotate: 3, duration: 0.35, ease: "back.out(1.4)" }, 5.6);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["p06"] = tl;
+        tl.seek(0);
+      </script>
+    </div>
+  </body>
+</html>
