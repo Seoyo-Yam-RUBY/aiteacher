@@ -1,10 +1,10 @@
 {
   "project": "teacher-ai-lesson-plan-v1",
-  "provider": "kokoro-local",
-  "voice": "zf_xiaobei",
-  "lang": "zh",
+  "provider": "edge-tts",
+  "voice": "zh-CN-YunxiNeural",
+  "lang": "zh-CN",
   "status": "audio_and_timestamps_complete",
   "source_mode": "合成",
   "lines": 4,
-  "total": 23.225
+  "total": 21.558
 }

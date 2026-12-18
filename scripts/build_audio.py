@@ -70,9 +70,9 @@ with open(os.path.join(PROJECT, "timing.json"), "w", encoding="utf-8") as f:
 
 manifest = {
     "project": "teacher-ai-lesson-plan-v1",
-    "provider": "kokoro-local",
-    "voice": "zf_xiaobei",
-    "lang": "zh",
+    "provider": "edge-tts",
+    "voice": "zh-CN-YunxiNeural",
+    "lang": "zh-CN",
     "status": "audio_and_timestamps_complete",
     "source_mode": "合成",
     "lines": len(lines_out),
